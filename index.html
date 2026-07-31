@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat B Tripathi — Senior AI & Data Executive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+  :root{
+    --ink:#070B14;--ink-2:#0D1526;--panel:#121E36;--panel-2:#0F1A30;
+    --violet:#8B5CF6;--violet-soft:rgba(139,92,246,0.35);
+    --cyan:#06B6D4;--cyan-soft:rgba(6,182,212,0.28);
+    --amber:#F59E0B;--paper:#EEF2FF;--muted:#94A3B8;--muted-2:#64748B;
+    --line:rgba(148,163,184,0.14);--good:#34D399;
+    --font-display:'Space Grotesk',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--font-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    background-image:radial-gradient(ellipse 80% 50% at 85% -10%,rgba(139,92,246,0.18),transparent),radial-gradient(ellipse 60% 40% at 5% 100%,rgba(6,182,212,0.12),transparent)}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--amber));z-index:100;transition:width .08s linear}
+
+  /* LEFT TOPIC NAV */
+  .topic-nav{position:fixed;left:0;top:0;bottom:0;width:220px;padding:28px 14px 24px;background:rgba(7,11,20,0.97);border-right:1px solid var(--line);z-index:60;overflow-y:auto;display:flex;flex-direction:column}
+  .topic-nav-brand{font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:0.02em;line-height:1.35;margin-bottom:20px;color:var(--paper)}
+  .topic-nav-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted-2);margin-bottom:10px;padding:0 4px}
+  .topic-list{display:flex;flex-direction:column;gap:6px;flex:1}
+  .topic-item{display:block;text-decoration:none;font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(148,163,184,0.04);transition:color .15s,background .15s,border-color .15s}
+  .topic-item:hover{color:var(--paper);background:rgba(139,92,246,0.12);border-color:var(--violet-soft)}
+  .topic-item.active{color:var(--amber);background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.4);font-weight:600}
+  .topic-item-lead{border-color:rgba(139,92,246,0.35);background:rgba(139,92,246,0.1);color:#C4B5FD;font-weight:600}
+  .topic-item-lead.active{color:var(--amber);background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.4)}
+  .hero-tag{margin-bottom:10px}
+  .page-main{margin-left:220px;min-height:100vh}
+  .mobile-top{display:none;position:sticky;top:0;z-index:55;background:rgba(7,11,20,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 18px;align-items:center;justify-content:space-between;gap:12px}
+  .mobile-top .nav-name{font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:0.02em}
+  .menu-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 12px;font-family:var(--font-mono);font-size:11px;cursor:pointer}
+  .menu-btn:hover{color:var(--amber);border-color:var(--violet-soft)}
+  .topic-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:59}
+  .topic-overlay.show{display:block}
+  header.hero{padding:72px 0 48px;position:relative;scroll-margin-top:12px}
+  .eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;color:var(--cyan);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--cyan)}
+  h1.name{font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,4.5vw,3rem);line-height:1.08;margin:0 0 10px;letter-spacing:-0.02em;
+    background:linear-gradient(135deg,#fff 0%,#C4B5FD 45%,#67E8F9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .role-line{font-size:17px;color:var(--muted);max-width:680px;margin:0 0 24px;line-height:1.65}
+  .role-line strong{color:var(--paper);font-weight:600}
+  .contact-row{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted-2);margin-bottom:20px}
+  .contact-row a{text-decoration:none;color:var(--muted-2);transition:color .15s}
+  .contact-row a:hover{color:var(--amber)}
+  .profile-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .profile-badges span{font-family:var(--font-mono);font-size:10.5px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(139,92,246,0.1);color:#C4B5FD}
+  .profile-badges span.gold{background:rgba(245,158,11,0.12);color:var(--amber);border-color:rgba(245,158,11,0.35)}
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:28px}
+  .stat-strip div{padding:18px 8px;border-right:1px solid var(--line)}
+  .stat-strip div:last-child{border-right:none}
+  .stat-num{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--amber);letter-spacing:-0.02em}
+  .stat-label{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .sec-tag{font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:0.06em;text-transform:uppercase}
+  h2.sec-title{font-family:var(--font-display);font-size:24px;margin:6px 0 0;font-weight:700;letter-spacing:-0.01em;line-height:1.2}
+  .sec-head{margin-bottom:32px}
+  .now-strip{display:flex;gap:14px;background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:10px;padding:16px 20px;margin:24px 0}
+  .now-pulse{width:10px;height:10px;border-radius:50%;background:var(--good);margin-top:5px;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 12px rgba(52,211,153,0)}}
+  .now-label{font-family:var(--font-mono);font-size:10px;color:var(--amber);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}
+  .now-text{font-size:14px;color:#CBD5E1;line-height:1.55}
+  .now-text b{color:var(--paper)}
+
+  /* SPEAKER SESSIONS */
+  .speaker-stage{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden}
+  .speaker-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;margin-bottom:22px;border-radius:12px;background:linear-gradient(135deg,rgba(139,92,246,0.14),rgba(6,182,212,0.08));border:1px solid var(--line)}
+  .speaker-banner-text h3{font-family:var(--font-display);font-size:18px;margin:0 0 4px;font-weight:700}
+  .speaker-banner-text p{margin:0;font-size:13px;color:var(--muted);max-width:520px;line-height:1.5}
+  .speaker-banner-stats{display:flex;flex-wrap:wrap;gap:20px}
+  .speaker-banner-stats div{text-align:center;min-width:72px}
+  .speaker-banner-stats strong{display:block;font-family:var(--font-display);font-size:20px;color:var(--amber);font-weight:700;letter-spacing:-0.02em}
+  .speaker-banner-stats a{color:inherit;text-decoration:none;display:block}
+  .speaker-banner-stats a:hover strong{color:#FCD34D}
+  .speaker-banner-stats span{font-family:var(--font-mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em}
+  .session-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+  .session-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;gap:0}
+  .session-card:hover{transform:translateY(-3px);border-color:var(--violet-soft);box-shadow:0 10px 32px rgba(0,0,0,0.28)}
+  .session-card.featured{border-color:rgba(245,158,11,0.4);background:linear-gradient(160deg,rgba(245,158,11,0.06),var(--panel) 40%)}
+  .session-card.featured::before{content:"Featured";position:absolute;top:12px;right:12px;font-family:var(--font-mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);background:rgba(245,158,11,0.12);padding:3px 8px;border-radius:999px}
+  .session-card{position:relative}
+  .session-type{font-family:var(--font-mono);font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+  .session-title{font-family:var(--font-body);font-size:15px;font-weight:600;line-height:1.4;margin:0 0 8px;color:var(--paper);padding-right:64px}
+  .session-card:not(.featured) .session-title{padding-right:0}
+  .session-venue{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+  .session-date{font-family:var(--font-mono);font-size:11px;color:var(--amber);margin-bottom:0}
+  .session-topics{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .session-topics span{font-size:10px;font-family:var(--font-mono);padding:3px 8px;border-radius:999px;background:rgba(6,182,212,0.1);color:#67E8F9;border:1px solid rgba(6,182,212,0.2)}
+  .session-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .session-link{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--cyan);text-decoration:none;padding:6px 11px;border-radius:8px;border:1px solid rgba(6,182,212,0.35);background:rgba(6,182,212,0.08);transition:background .2s,border-color .2s,color .2s;line-height:1.3;white-space:normal}
+  .session-link:hover{background:rgba(6,182,212,0.16);border-color:rgba(6,182,212,0.55);color:#A5F3FC}
+  .session-link.secondary{color:var(--muted);border-color:var(--line);background:transparent}
+  .session-link.secondary:hover{color:var(--paper);border-color:var(--violet-soft);background:rgba(139,92,246,0.08)}
+  .speaker-list-card .session-links{margin-top:12px;padding-top:0;border-top:none}
+  .speaker-legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+  .speaker-legend span{display:flex;align-items:center;gap:6px}
+  .speaker-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .speaker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:24px}
+  .pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .pillar-card{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:20px 18px;text-align:center}
+  .pillar-card h3{font-family:var(--font-display);font-size:14px;font-weight:700;margin:0 0 12px;letter-spacing:0.02em}
+  .pillar-card ul{list-style:none;margin:0;padding:0;text-align:left}
+  .pillar-card li{font-size:12.5px;color:#CBD5E1;padding:6px 0;border-bottom:1px solid var(--line);line-height:1.4}
+  .pillar-card li:last-child{border-bottom:none}
+  .pillar-strategy h3{color:#F59E0B}.pillar-platforms h3{color:#06B6D4}.pillar-ai h3{color:#8B5CF6}.pillar-gov h3{color:#34D399}
+  .speaker-list-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;border-left:3px solid var(--violet)}
+  .speaker-list-card h4{font-family:var(--font-body);font-size:15px;font-weight:600;margin:0 0 6px;line-height:1.35}
+  .speaker-list-card p{font-size:13px;color:#CBD5E1;margin:0 0 8px;line-height:1.5}
+  .speaker-list-card .meta{font-family:var(--font-mono);font-size:11px;color:var(--muted-2)}
+
+  .glance-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .glance-card{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:24px;transition:transform .2s,border-color .2s}
+  .glance-card:hover{transform:translateY(-3px);border-color:var(--violet-soft)}
+  .glance-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .glance-badge{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:12px;color:#070B14}
+  .glance-head h3{font-family:var(--font-display);font-size:17px;margin:0}
+  .glance-head span{display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted-2);margin-top:2px}
+  .glance-card p{font-size:14px;color:#CBD5E1;margin:0;line-height:1.65}
+  .glance-card p b{color:var(--paper)}
+
+  .launch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .launch-card{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:18px 20px;position:relative;overflow:hidden}
+  .launch-card::after{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--lc,var(--violet))}
+  .launch-org{font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:4px}
+  .launch-title{font-size:14px;font-weight:600;margin:0 0 6px;line-height:1.35}
+  .launch-impact{font-family:var(--font-mono);font-size:12px;color:var(--lc,var(--cyan));font-weight:600}
+
+  .ledger{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .ledger-row{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .ledger-row:last-child{border-bottom:none}
+  .ledger-dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .ledger-desc{flex:1;color:var(--paper)}
+  .ledger-org{font-family:var(--font-mono);font-size:11px;color:var(--muted-2);white-space:nowrap}
+  .ledger-amt{font-family:var(--font-mono);font-weight:600;font-size:14px;white-space:nowrap;min-width:80px;text-align:right}
+  .amt-rev{color:var(--amber)}.amt-save{color:var(--good)}.amt-scale{color:#67E8F9}
+
+  .rail-wrap{position:relative;padding-left:52px}
+  .rail-wrap::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--violet),var(--line))}
+  .job{position:relative;margin-bottom:44px}
+  .badge{position:absolute;left:-52px;top:0;width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:11px;color:#070B14;border:2px solid var(--ink)}
+  .job.current .badge{box-shadow:0 0 0 3px var(--amber),0 0 16px rgba(245,158,11,0.4)}
+  .org-name{font-family:var(--font-display);font-size:19px;font-weight:700}
+  .job-title{font-size:14px;color:#CBD5E1;margin:4px 0 8px}
+  .job-meta{font-family:var(--font-mono);font-size:11px;color:var(--muted-2);margin-bottom:12px}
+  ul.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  ul.bullets li{font-size:14px;color:#CBD5E1;padding-left:14px;position:relative;line-height:1.55}
+  ul.bullets li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--violet)}
+  ul.bullets li b{color:var(--paper)}
+
+  .comp-band{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .comp-band span{font-family:var(--font-mono);font-size:12px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--paper)}
+  .edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .edu-card{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .edu-card h4{font-family:var(--font-display);font-size:14px;margin:0 0 6px}
+  .edu-card p{font-size:12px;color:var(--muted);margin:0;font-family:var(--font-mono)}
+
+  .map-card{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .map-card svg{width:100%;height:auto;display:block}
+  .map-caption{text-align:center;font-size:12px;color:var(--muted);margin-top:8px;font-family:var(--font-mono)}
+
+  footer{padding:36px 0 52px;text-align:center;color:var(--muted-2);font-size:12px;font-family:var(--font-mono)}
+  @media(max-width:899px){
+    .topic-nav{transform:translateX(-100%);transition:transform .25s ease;width:260px;box-shadow:4px 0 28px rgba(0,0,0,0.35)}
+    .topic-nav.open{transform:translateX(0)}
+    .page-main{margin-left:0}
+    .mobile-top{display:flex}
+  }
+  @media(min-width:900px){
+    .topic-overlay{display:none!important}
+    .scroll-progress{left:220px}
+  }
+  @media(max-width:900px){
+    .pillar-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:768px){
+    .wrap{padding:0 18px}
+    .stat-strip{grid-template-columns:repeat(2,1fr)}
+    .stat-strip div:nth-child(2n){border-right:none}
+    .stat-strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .glance-grid,.edu-grid,.pillar-grid{grid-template-columns:1fr}
+    .session-grid{grid-template-columns:1fr}
+    .speaker-banner{flex-direction:column;align-items:flex-start}
+    .speaker-banner-stats{width:100%;justify-content:space-between}
+    .ledger-row{flex-wrap:wrap;gap:8px}
+    .ledger-org{order:3;width:100%;white-space:normal}
+    .ledger-amt{order:2;margin-left:auto}
+    .ledger-desc{min-width:100%;flex:1 1 100%}
+    .rail-wrap{padding-left:44px}
+    .badge{left:-44px;width:36px;height:36px;font-size:10px}
+  }
+
+  html.js section.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  html.js section.reveal.is-visible{opacity:1;transform:none}
+  section.reveal{opacity:1;transform:none}
+  .icon-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--ink-2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .15s,border-color .15s}
+  .icon-btn:hover{color:var(--amber);border-color:var(--violet-soft)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:13px;font-weight:600;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--paper);cursor:pointer;text-decoration:none;transition:transform .15s,border-color .15s,background .15s}
+  .btn:hover{transform:translateY(-1px);border-color:var(--violet-soft)}
+  .btn-primary{background:var(--violet);border-color:var(--violet);color:#fff}
+  .btn-primary:hover{background:#7C3AED}
+  .contact-chip{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:var(--font-mono);font-size:12px;color:var(--muted-2);transition:color .15s,border-color .15s}
+  .contact-chip:hover{color:var(--amber)}
+  .contact-chip.copied{border-color:var(--good);color:var(--good)}
+  .stat-strip div{transition:background .2s}
+  .stat-strip div:hover{background:rgba(139,92,246,0.08)}
+  .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .filter-bar button{font-family:var(--font-mono);font-size:12px;color:var(--muted);background:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .15s}
+  .filter-bar button:hover{color:var(--paper);border-color:var(--violet-soft)}
+  .filter-bar button.active{background:rgba(139,92,246,0.15);color:#C4B5FD;border-color:var(--violet)}
+  .session-card.hidden{display:none}
+  .ledger-row.hidden{display:none}
+  .ledger-leader{flex:1;border-bottom:1.5px dotted var(--line);height:1px;min-width:24px;margin-bottom:5px}
+  .job.filtered-out{display:none}
+  .job-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 14px;margin-bottom:4px;width:100%;cursor:pointer;user-select:none}
+  .job-toggle{margin-left:auto;font-family:var(--font-mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .job.collapsed ul.bullets{display:none}
+  .job.collapsed .job-toggle::before{content:"Expand"}
+  .job:not(.collapsed) .job-toggle::before{content:"Collapse"}
+  .job-meta{display:flex;gap:10px;flex-wrap:wrap}
+  .job-meta .pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+  .pillar-card{cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;text-align:left}
+  .pillar-card:hover,.pillar-card.active{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,0.3)}
+  .pillar-strategy:hover,.pillar-strategy.active{border-color:rgba(245,158,11,0.5)}
+  .pillar-platforms:hover,.pillar-platforms.active{border-color:rgba(6,182,212,0.5)}
+  .pillar-ai:hover,.pillar-ai.active{border-color:rgba(139,92,246,0.5)}
+  .pillar-gov:hover,.pillar-gov.active{border-color:rgba(52,211,153,0.5)}
+  .launch-card{transition:transform .25s,border-color .25s}
+  .launch-card:hover{transform:translateY(-3px);border-color:var(--violet-soft)}
+  .launch-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .launch-status{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--good);background:rgba(52,211,153,0.12);padding:3px 8px;border-radius:999px}
+  .comp-band span{cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+  .comp-band span:hover,.comp-band span.active{background:rgba(139,92,246,0.15);border-color:var(--violet);transform:translateY(-1px)}
+  .comp-band span.dim{opacity:.35}
+  .skill-meter{margin-bottom:14px}
+  .skill-meter-head{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px}
+  .skill-meter-head span:last-child{font-family:var(--font-mono);color:var(--cyan)}
+  .skill-meter-bar{height:6px;background:var(--ink-2);border-radius:999px;overflow:hidden}
+  .skill-meter-fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:999px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+  .skill-meter.is-visible .skill-meter-fill{width:var(--pct)}
+  .chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .chart-card{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:20px;transition:transform .2s,border-color .2s}
+  .chart-card:hover{transform:translateY(-2px);border-color:var(--violet-soft)}
+  .chart-card h4{font-family:var(--font-display);font-size:15px;margin:0 0 12px}
+  .chart-card svg{width:100%;height:auto;display:block}
+  .chart-note{font-size:11px;color:var(--muted-2);font-family:var(--font-mono);margin-top:8px}
+  .arc-widget{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:32px 24px 24px;position:relative;overflow:hidden}
+  .arc-scroll{overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+  .arc-track{position:relative;display:flex;justify-content:space-between;min-width:780px;padding:0 12px 88px;margin-top:12px}
+  .arc-rail{position:absolute;left:12px;right:12px;top:22px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+  .arc-rail-fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--amber));transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+  .arc-widget.is-visible .arc-rail-fill{width:100%}
+  .arc-node{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .arc-dot{width:14px;height:14px;border-radius:50%;background:var(--node-color,var(--violet));border:3px solid var(--panel-2);box-shadow:0 0 0 2px var(--node-color,var(--violet));transition:transform .25s}
+  .arc-node.current .arc-dot{width:18px;height:18px;box-shadow:0 0 0 3px var(--amber),0 0 18px rgba(245,158,11,0.45)}
+  .arc-node:hover .arc-dot{transform:scale(1.25)}
+  .arc-year{font-family:var(--font-mono);font-size:11px;color:var(--muted-2);margin-top:14px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+  .arc-widget.is-visible .arc-year{opacity:1;transform:none}
+  .arc-label{font-family:var(--font-display);font-size:13px;font-weight:700;margin-top:5px}
+  .arc-card{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%) translateY(8px);width:170px;background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
+  .arc-node:hover .arc-card,.arc-node:focus-within .arc-card{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+  .arc-card-role{font-size:11px;color:var(--muted);line-height:1.45;margin-bottom:6px}
+  .arc-card-stat{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--node-color,var(--amber))}
+  .arc-domains{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px;border-top:1px solid var(--line);padding-top:20px}
+  .arc-domain{text-align:center;padding:10px 6px;border-radius:8px;background:rgba(148,163,184,0.04);transition:border-color .2s,background .2s}
+  .arc-domain:hover{border:1px solid var(--line);background:rgba(139,92,246,0.08)}
+  .arc-domain-era{font-family:var(--font-mono);font-size:10px;color:var(--muted-2)}
+  .arc-domain-name{font-family:var(--font-display);font-size:12px;font-weight:600;margin-top:4px}
+  .arc-caption{text-align:center;font-size:12px;color:var(--muted);margin-top:16px;font-family:var(--font-mono)}
+  .edu-card{transition:transform .2s,border-color .2s}
+  .edu-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink-2);border:1px solid var(--violet);color:var(--paper);font-family:var(--font-mono);font-size:13px;padding:12px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:transform .3s,opacity .3s;z-index:200}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  footer .rule{width:60px;height:1px;background:var(--violet);margin:0 auto 18px}
+  @media(max-width:768px){.arc-domains{grid-template-columns:repeat(2,1fr)}.hero-actions .btn{flex:1;justify-content:center}}
+  @media(prefers-reduced-motion:reduce){.arc-rail-fill{transition:none;width:100%}.arc-year{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<noscript><style>section.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="topic-overlay" id="topicOverlay"></div>
+
+<aside class="topic-nav" id="topicNav" aria-label="Page topics">
+  <div class="topic-nav-brand">Bharat B Tripathi</div>
+  <div class="topic-nav-label">Topics</div>
+  <nav class="topic-list" id="topicList">
+    <a class="topic-item topic-item-lead" href="#intro">Executive brief</a>
+    <a class="topic-item" href="#speakers">Speaker</a>
+    <a class="topic-item" href="#map">Profile</a>
+    <a class="topic-item" href="#arc">Career arc</a>
+    <a class="topic-item" href="#glance">Glance</a>
+    <a class="topic-item" href="#ai-wins">AI wins</a>
+    <a class="topic-item" href="#impact">Impact</a>
+    <a class="topic-item" href="#metrics">Metrics</a>
+    <a class="topic-item" href="#experience">Experience</a>
+    <a class="topic-item" href="#skills">Skills</a>
+    <a class="topic-item" href="#education">Education</a>
+  </nav>
+</aside>
+
+<div class="page-main">
+<div class="mobile-top">
+  <div class="nav-name">Bharat B Tripathi</div>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open topics menu">Topics</button>
+</div>
+
+<header class="hero" id="intro">
+  <div class="wrap">
+    <div class="sec-tag hero-tag">00 · Executive brief</div>
+    <div class="eyebrow">Senior AI &amp; Data Executive · CDO Track</div>
+    <h1 class="name">Bharat B Tripathi</h1>
+    <p class="role-line">
+      <strong>25+ years</strong> building enterprise data, analytics, and AI ecosystems · from data warehouse architect to
+      <strong>Global Head of Digital Data &amp; AI/ML Platforms</strong> · now leading cloud AI solutions at scale across industries.
+    </p>
+    <div class="contact-row">
+      <span>tripathi.bharat.b@gmail.com</span>
+      <span>Natick, MA · (339) 235-6488</span>
+      <button class="contact-chip" id="copyEmail" type="button">Copy email</button>
+      <a href="https://www.linkedin.com/in/bharat-bhushan-tripathi" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.dataiq.global/dataiq100/bharat-tripathi-head-data-platforms-and-engineering-national-grid-usa/" target="_blank" rel="noopener">DataIQ 100</a>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#impact">View impact</a>
+      <a class="btn" href="#speakers">Speaker sessions</a>
+      <a class="btn" href="#arc">Career arc</a>
+    </div>
+    <div class="profile-badges">
+      <span class="gold">DataIQ Top 100 USA · 2024</span>
+      <span class="gold">OnCon Top 50 Data &amp; Analytics</span>
+      <span>Agentic AI &amp; GenAI</span>
+      <span>Enterprise Data Mesh</span>
+      <span>MENSA · Top 1% IQ</span>
+      <span>250+ Engineers Led</span>
+      <span>US Citizen</span>
+    </div>
+    <div class="now-strip">
+      <div class="now-pulse"></div>
+      <div>
+        <div class="now-label">Currently leading</div>
+        <div class="now-text">At <b>Insight Enterprises</b>, establishing the Cloud AI &amp; Data Solutions practice — delivering <b>20+ enterprise AI/ML platforms</b>, securing <b>$20M+ in new business</b>, and evangelizing agentic AI adoption frameworks across manufacturing, retail, life sciences, and utilities.</div>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div><div class="stat-num" data-count="25" data-suffix="+">0</div><div class="stat-label">Years in data &amp; AI leadership</div></div>
+      <div><div class="stat-num" data-count="250" data-suffix="+">0</div><div class="stat-label">Engineers across US, India &amp; EMEA</div></div>
+      <div><div class="stat-num" data-prefix="$" data-count="40" data-suffix="M">0</div><div class="stat-label">Annual platform budget managed</div></div>
+      <div><div class="stat-num" data-count="20" data-suffix="+">0</div><div class="stat-label">Enterprise AI platforms delivered</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="speakers" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">01 · Thought leadership on stage</div>
+      <h2 class="sec-title">Speaker sessions — AI on the global circuit</h2>
+    </div>
+    <div class="speaker-stage">
+      <div class="speaker-banner">
+        <div class="speaker-banner-text">
+          <h3>Recognized AI &amp; data thought leader</h3>
+          <p>Keynotes, executive roundtables, and industry forums on agentic AI, enterprise data platforms, and measurable AI ROI.</p>
+        </div>
+        <div class="speaker-banner-stats">
+          <div><strong>8+</strong><span>Sessions</span></div>
+          <div><a href="https://www.dataiq.global/dataiq100/bharat-tripathi-head-data-platforms-and-engineering-national-grid-usa/" target="_blank" rel="noopener"><strong>100</strong><span>DataIQ USA ↗</span></a></div>
+          <div><a href="https://www.onconferences.com/24-da-winners" target="_blank" rel="noopener"><strong>Top 50</strong><span>OnCon 2024 ↗</span></a></div>
+        </div>
+      </div>
+      <div class="filter-bar" id="sessionFilters">
+        <button type="button" class="active" data-filter="all">All sessions</button>
+        <button type="button" data-filter="keynote">Keynotes</button>
+        <button type="button" data-filter="conference">Conferences</button>
+        <button type="button" data-filter="advisory">Advisory</button>
+      </div>
+      <div class="session-grid" id="sessionGrid">
+        <article class="session-card featured" data-session="keynote">
+          <div class="session-type">Keynote · VIP Dinner</div>
+          <h3 class="session-title">Agents of Change: AI's Role in the Future of Finance</h3>
+          <div class="session-venue">BWG Connect × Microsoft × Insight · New York City</div>
+          <div class="session-date">Aug 26, 2025 · Guest Speaker &amp; Moderator</div>
+          <div class="session-topics"><span>Agentic AI</span><span>Azure AI Foundry</span><span>FinServ</span></div>
+          <div class="session-links">
+            <a class="session-link" href="https://bwgconnect.com/bwg-event/agents-of-change-ais-role-in-the-future-of-finance/" target="_blank" rel="noopener">View event page ↗</a>
+          </div>
+        </article>
+        <article class="session-card featured" data-session="keynote">
+          <div class="session-type">Industry Conference</div>
+          <h3 class="session-title">Scaling AI for Measurable Business Value</h3>
+          <div class="session-venue">Enterprise AI adoption frameworks, governance, and ROI models for C-suite audiences</div>
+          <div class="session-date">2024 – 2025 · Thought leadership</div>
+          <div class="session-topics"><span>AI ROI</span><span>Platform Scale</span><span>Governance</span></div>
+          <div class="session-links">
+            <a class="session-link" href="https://www.insight.com/en_US/content-and-resources/article/getting-ai-unstuck-how-to-win-over-your-cfo-and-scale-with-confidence.html" target="_blank" rel="noopener">Read scaling AI article ↗</a>
+            <a class="session-link secondary" href="https://www.insight.com/en_US/what-we-do/expertise/data-and-ai.html" target="_blank" rel="noopener">Insight Data &amp; AI practice</a>
+          </div>
+        </article>
+        <article class="session-card" data-session="conference">
+          <div class="session-type">Healthcare · HIMSS</div>
+          <h3 class="session-title">Agentic Security &amp; AI Command Center</h3>
+          <div class="session-venue">HIMSS Global Health Conference · Las Vegas</div>
+          <div class="session-date">2026 · Insight executive presence</div>
+          <div class="session-topics"><span>Healthcare AI</span><span>Agentic Security</span></div>
+          <div class="session-links">
+            <a class="session-link" href="https://app.himssconference.com/event/himss-2026/planning/UGxhbm5pbmdfNDMzODM2MQ==" target="_blank" rel="noopener">View HIMSS session ↗</a>
+            <a class="session-link secondary" href="https://app.himssconference.com/event/himss-2026/exhibitor/RXhoaWJpdG9yXzIzOTQ4NTM=" target="_blank" rel="noopener">Insight at HIMSS</a>
+          </div>
+        </article>
+        <article class="session-card" data-session="conference">
+          <div class="session-type">Data + AI Summit</div>
+          <h3 class="session-title">Agentic AI &amp; Federated Data Factory</h3>
+          <div class="session-venue">Databricks Data + AI Summit · Enterprise migration &amp; AgenticMigration.AI</div>
+          <div class="session-date">2025 – 2026 · Client advisory</div>
+          <div class="session-topics"><span>Databricks</span><span>Data Mesh</span></div>
+          <div class="session-links">
+            <a class="session-link" href="https://www.databricks.com/dataaisummit" target="_blank" rel="noopener">Data + AI Summit ↗</a>
+            <a class="session-link secondary" href="https://www.linkedin.com/posts/bharat-bhushan-tripathi_partner-training-energy-industry-specialization-activity-7376622463696412673-N4i2" target="_blank" rel="noopener">Databricks certification</a>
+          </div>
+        </article>
+        <article class="session-card" data-session="advisory">
+          <div class="session-type">Executive Roundtable</div>
+          <h3 class="session-title">Enterprise Automation &amp; AI Adoption Frameworks</h3>
+          <div class="session-venue">C-suite forums · Manufacturing, CPG &amp; utilities</div>
+          <div class="session-date">2024 – Present</div>
+          <div class="session-topics"><span>GenAI</span><span>Change Mgmt</span><span>Data Mesh</span></div>
+          <div class="session-links">
+            <a class="session-link" href="https://www.insight.com/en_US/content-and-resources/solution-briefs/ai-adoption-with-ai-readiness-governance-workshop.html" target="_blank" rel="noopener">AI adoption framework ↗</a>
+            <a class="session-link secondary" href="https://bwgconnect.com/" target="_blank" rel="noopener">BWG executive forums</a>
+          </div>
+        </article>
+        <article class="session-card" data-session="conference">
+          <div class="session-type">Industry Recognition</div>
+          <h3 class="session-title">DataIQ 100 USA — Top Data Leader Profile</h3>
+          <div class="session-venue">DataIQ Global spotlight · National Grid &amp; enterprise AI transformation</div>
+          <div class="session-date">2024 · Honoree</div>
+          <div class="session-topics"><span>CDO Track</span><span>Data Mesh</span><span>AI/ML</span></div>
+          <div class="session-links">
+            <a class="session-link" href="https://www.dataiq.global/dataiq100/bharat-tripathi-head-data-platforms-and-engineering-national-grid-usa/" target="_blank" rel="noopener">View DataIQ profile ↗</a>
+            <a class="session-link secondary" href="https://www.linkedin.com/posts/bharat-bhushan-tripathi_bharat-tripathi-head-data-platforms-and-activity-7205955508757823488-1tjB" target="_blank" rel="noopener">LinkedIn announcement</a>
+          </div>
+        </article>
+        <article class="session-card" data-session="conference">
+          <div class="session-type">Peer Recognition</div>
+          <h3 class="session-title">OnCon Top 50 Data &amp; Analytics Professional</h3>
+          <div class="session-venue">Peer-voted industry recognition for data &amp; analytics leadership</div>
+          <div class="session-date">2024</div>
+          <div class="session-topics"><span>Leadership</span><span>Analytics</span></div>
+          <div class="session-links">
+            <a class="session-link" href="https://www.onconferences.com/24-da-winners" target="_blank" rel="noopener">View OnCon winners ↗</a>
+            <a class="session-link secondary" href="https://www.linkedin.com/posts/bharat-bhushan-tripathi_i-am-honored-and-humbled-to-be-recognized-activity-7189292470550044673-uSjo" target="_blank" rel="noopener">LinkedIn announcement</a>
+          </div>
+        </article>
+        <article class="session-card" data-session="advisory">
+          <div class="session-type">Innovation Showcase</div>
+          <h3 class="session-title">Patented Fleet AI &amp; Real-Time Predictive Analytics</h3>
+          <div class="session-venue">7,500+ vehicles · Azure Databricks streaming · ~50% downtime reduction</div>
+          <div class="session-date">2024 – 2025</div>
+          <div class="session-topics"><span>Patent</span><span>IoT ML</span><span>Fleet Safety</span></div>
+          <div class="session-links">
+            <a class="session-link" href="https://www.insight.com/en_US/content-and-resources/blog/how-ai-agents-are-reshaping-industries-and-the-future-of-work.html" target="_blank" rel="noopener">Fleet AI &amp; agentic ML ↗</a>
+            <a class="session-link secondary" href="https://www.insight.com/en_US/content-and-resources/solution-briefs/ai-infrastructure-and-platform-services-for-federal-agencies.html" target="_blank" rel="noopener">Predictive fleet platforms</a>
+          </div>
+        </article>
+      </div>
+      <div class="speaker-legend">
+        <span><i style="background:#F59E0B"></i> Keynote &amp; featured</span>
+        <span><i style="background:#06B6D4"></i> Conference &amp; summit</span>
+        <span><i style="background:#8B5CF6"></i> Executive advisory</span>
+      </div>
+    </div>
+
+    <div class="speaker-grid">
+      <div class="speaker-list-card">
+        <h4>Finance transformation — Agentic AI in action</h4>
+        <p>Moderated and presented at BWG Connect's VIP dinner on how agentic AI enables autonomous decision-making, workflow orchestration, and regulatory-compliant automation in financial services.</p>
+        <div class="meta">BWG Connect · NYC · Aug 2025</div>
+        <div class="session-links">
+          <a class="session-link" href="https://bwgconnect.com/bwg-event/agents-of-change-ais-role-in-the-future-of-finance/" target="_blank" rel="noopener">View BWG event ↗</a>
+        </div>
+      </div>
+      <div class="speaker-list-card">
+        <h4>From strategy to shipped AI — measurable ROI</h4>
+        <p>Regular speaker on translating C-suite AI ambition into governed platforms, self-service analytics, and production agentic systems — $10M+ business value and $5M+ cost reduction patterns.</p>
+        <div class="meta">Industry conferences · 2024–2025</div>
+        <div class="session-links">
+          <a class="session-link" href="https://www.insight.com/en_US/content-and-resources/article/getting-ai-unstuck-how-to-win-over-your-cfo-and-scale-with-confidence.html" target="_blank" rel="noopener">Scaling AI with confidence ↗</a>
+        </div>
+      </div>
+      <div class="speaker-list-card">
+        <h4>Building the bridge — business ↔ engineering ↔ operations</h4>
+        <p>Evangelizes data literacy programs and AI adoption frameworks that shift culture to metrics-driven decision-making — scaling 150-person data orgs in under a year.</p>
+        <div class="meta">Executive forums · Global GCC models</div>
+        <div class="session-links">
+          <a class="session-link" href="https://www.dataiq.global/dataiq100/bharat-tripathi-head-data-platforms-and-engineering-national-grid-usa/" target="_blank" rel="noopener">DataIQ leader profile ↗</a>
+          <a class="session-link secondary" href="https://www.onconferences.com/24-da-winners" target="_blank" rel="noopener">OnCon Top 50</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">02 · Leadership profile</div>
+      <h2 class="sec-title">How enterprise AI gets built</h2>
+    </div>
+    <div class="pillar-grid" id="pillarGrid">
+      <div class="pillar-card pillar-strategy active" data-pillar="strategy">
+        <h3>STRATEGY</h3>
+        <ul>
+          <li>Enterprise AI roadmap</li>
+          <li>Data mesh &amp; MDM</li>
+          <li>GCC optimization</li>
+          <li>Portfolio &amp; vendor mgmt</li>
+        </ul>
+      </div>
+      <div class="pillar-card pillar-platforms" data-pillar="platforms">
+        <h3>PLATFORMS</h3>
+        <ul>
+          <li>Snowflake · Fabric</li>
+          <li>Databricks · Azure ML</li>
+          <li>Agentic AI stack</li>
+          <li>Cloud migration at scale</li>
+        </ul>
+      </div>
+      <div class="pillar-card pillar-ai" data-pillar="ai">
+        <h3>AI / ML</h3>
+        <ul>
+          <li>GenAI &amp; multi-agent systems</li>
+          <li>Predictive &amp; streaming ML</li>
+          <li>MLOps &amp; DataOps</li>
+          <li>Real-time automation</li>
+        </ul>
+      </div>
+      <div class="pillar-card pillar-gov" data-pillar="gov">
+        <h3>GOVERNANCE</h3>
+        <ul>
+          <li>Data catalog &amp; lineage</li>
+          <li>Quality &amp; Axon MDM</li>
+          <li>Self-service analytics</li>
+          <li>Enterprise compliance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="map-caption">Strategy · Platforms · AI/ML · Governance — the four pillars behind every enterprise transformation.</div>
+  </div>
+</section>
+
+
+<section id="arc" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">03 · Career arc</div>
+      <h2 class="sec-title">25 years, six domain shifts</h2>
+    </div>
+    <div class="arc-widget" id="arcWidget">
+      <div class="arc-scroll">
+        <div class="arc-track">
+          <div class="arc-rail"><div class="arc-rail-fill"></div></div>
+          <div class="arc-node" style="--node-color:#64748B" tabindex="0">
+            <div class="arc-dot"></div><div class="arc-year">1998</div><div class="arc-label">eMedNY</div>
+            <div class="arc-card"><div class="arc-card-role">DW Implementation Manager · Medicaid fraud analytics</div><div class="arc-card-stat">$700M saved</div></div>
+          </div>
+          <div class="arc-node" style="--node-color:#94A3B8" tabindex="0">
+            <div class="arc-dot"></div><div class="arc-year">2007</div><div class="arc-label">Travelers</div>
+            <div class="arc-card"><div class="arc-card-role">Sr. IS Director · BI Architecture</div><div class="arc-card-stat">$35M+ budget · 350 people</div></div>
+          </div>
+          <div class="arc-node" style="--node-color:#EF4444" tabindex="0">
+            <div class="arc-dot"></div><div class="arc-year">2011</div><div class="arc-label">Target</div>
+            <div class="arc-card"><div class="arc-card-role">Group Manager · EIM CoE</div><div class="arc-card-stat">200+ team · 1,700 stores</div></div>
+          </div>
+          <div class="arc-node" style="--node-color:#A78BFA" tabindex="0">
+            <div class="arc-dot"></div><div class="arc-year">2014</div><div class="arc-label">Manthan</div>
+            <div class="arc-card"><div class="arc-card-role">VP · Big Data &amp; Analytics Consulting</div><div class="arc-card-stat">$14M practice growth</div></div>
+          </div>
+          <div class="arc-node" style="--node-color:#8B5CF6" tabindex="0">
+            <div class="arc-dot"></div><div class="arc-year">2020</div><div class="arc-label">Nat. Grid</div>
+            <div class="arc-card"><div class="arc-card-role">Global Head · Data &amp; AI/ML Platforms</div><div class="arc-card-stat">150 built · $40M budget</div></div>
+          </div>
+          <div class="arc-node current" style="--node-color:#06B6D4" tabindex="0">
+            <div class="arc-dot"></div><div class="arc-year">2024</div><div class="arc-label">Insight</div>
+            <div class="arc-card"><div class="arc-card-role">Director · Cloud AI &amp; Data Solutions</div><div class="arc-card-stat">20+ AI platforms · $20M+ wins</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="arc-domains">
+        <div class="arc-domain"><div class="arc-domain-era">1998–07</div><div class="arc-domain-name">Gov &amp; Insurance DW</div></div>
+        <div class="arc-domain"><div class="arc-domain-era">2007–13</div><div class="arc-domain-name">Enterprise BI</div></div>
+        <div class="arc-domain"><div class="arc-domain-era">2014–17</div><div class="arc-domain-name">Analytics Consulting</div></div>
+        <div class="arc-domain"><div class="arc-domain-era">2017–20</div><div class="arc-domain-name">Retail &amp; CPG AI</div></div>
+        <div class="arc-domain"><div class="arc-domain-era">2020–now</div><div class="arc-domain-name">Agentic AI at Scale</div></div>
+      </div>
+    </div>
+    <div class="arc-caption">Hover each milestone for the headline result · Albany to Bangalore and back to Boston</div>
+  </div>
+</section>
+
+<section id="glance" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">04 · Experience at a glance</div>
+      <h2 class="sec-title">Two defining chapters</h2>
+    </div>
+    <div class="glance-grid">
+      <div class="glance-card">
+        <div class="glance-head">
+          <div class="glance-badge" style="background:#06B6D4">IN</div>
+          <div><h3>Insight Enterprises</h3><span>Director, Cloud AI &amp; Data Solutions · 2024–Present</span></div>
+        </div>
+        <p>Leading AI &amp; Data Cloud Solutions practice — <b>20+ enterprise AI/ML platforms</b> including GenAI, agentic AI, and real-time automation. Secured <b>$20M+ in new business</b>. Client wins include a <b>$50M projected annual</b> recommendation engine, <b>60%+ call automation</b> via multi-agent voice AI, and a <b>patented fleet tire-safety model</b> halving downtime across 7,500+ vehicles.</p>
+      </div>
+      <div class="glance-card">
+        <div class="glance-head">
+          <div class="glance-badge" style="background:#8B5CF6">NG</div>
+          <div><h3>National Grid</h3><span>Global Head, Digital Data, Analytics &amp; AI/ML · 2020–2024</span></div>
+        </div>
+        <p>Hired to build the data &amp; AI organization from zero — <b>150 team members in under a year</b>, <b>$40M annual budget</b>, US &amp; UK. Implemented Snowflake Energy Data Mesh, Customer/Workforce/Gas/Electric platforms. Cut digital product CTA <b>30%+</b>, improved launch turnaround by <b>6 months</b>, achieved <b>99% SLA</b> adherence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai-wins" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">05 · Agentic AI ship log</div>
+      <h2 class="sec-title">Client AI outcomes that moved the needle</h2>
+    </div>
+    <div class="launch-grid">
+      <article class="launch-card" style="--lc:#F59E0B"><div class="launch-meta"><span class="launch-org">Manufacturing</span><span class="launch-status">Shipped</span></div><h3 class="launch-title">Pipeline recommendation engine</h3><div class="launch-impact">$15M in 8 wks · $50M projected/yr</div></article>
+      <article class="launch-card" style="--lc:#06B6D4"><div class="launch-meta"><span class="launch-org">Retail</span><span class="launch-status">Scaled</span></div><h3 class="launch-title">Multi-agent voice AI (220K+ calls/mo)</h3><div class="launch-impact">60%+ routine call automation</div></article>
+      <article class="launch-card" style="--lc:#8B5CF6"><div class="launch-meta"><span class="launch-org">CPG</span><span class="launch-status">Shipped</span></div><h3 class="launch-title">Agentic ideation engine on Azure</h3><div class="launch-impact">5 mo → hours · $2.3–3.4M value</div></article>
+      <article class="launch-card" style="--lc:#34D399"><div class="launch-meta"><span class="launch-org">Life Sciences</span><span class="launch-status">Live</span></div><h3 class="launch-title">Agentic complaint resolution (LLM + RPA)</h3><div class="launch-impact">4,200+ hours saved annually</div></article>
+      <article class="launch-card" style="--lc:#F59E0B"><div class="launch-meta"><span class="launch-org">Fleet · Patented</span><span class="launch-status">Patent</span></div><h3 class="launch-title">Real-time tire safety streaming ML</h3><div class="launch-impact">~50% downtime reduction · 7,500 vehicles</div></article>
+      <article class="launch-card" style="--lc:#06B6D4"><div class="launch-meta"><span class="launch-org">Construction</span><span class="launch-status">Shipped</span></div><h3 class="launch-title">Safety risk model with SHAP</h3><div class="launch-impact">Recall 39% → 66% · $675K projected savings</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">06 · Statement of impact</div>
+      <h2 class="sec-title">Every line, a delivered result</h2>
+    </div>
+    <div class="filter-bar" id="impactFilters">
+      <button type="button" class="active" data-filter="all">All impact</button>
+      <button type="button" data-filter="revenue">Revenue</button>
+      <button type="button" data-filter="savings">Savings</button>
+      <button type="button" data-filter="scale">Scale</button>
+    </div>
+    <div class="ledger" id="impactLedger">
+      <div class="ledger-row" data-impact="savings"><span class="ledger-dot" style="background:#F59E0B"></span><span class="ledger-desc">Medicaid fraud analytics — eMedNY data warehouse (Bull Services)</span><span class="ledger-leader"></span><span class="ledger-org">GOVT · 1998–2006</span><span class="ledger-amt amt-save">$700M</span></div>
+      <div class="ledger-row" data-impact="scale"><span class="ledger-dot" style="background:#06B6D4"></span><span class="ledger-desc">Annual platform &amp; engineering budget — US &amp; UK digital data org</span><span class="ledger-leader"></span><span class="ledger-org">NATIONAL GRID · 2020–2024</span><span class="ledger-amt amt-scale">$40M</span></div>
+      <div class="ledger-row" data-impact="revenue"><span class="ledger-dot" style="background:#8B5CF6"></span><span class="ledger-desc">New business secured — AI adoption &amp; data platform modernization advisory</span><span class="ledger-leader"></span><span class="ledger-org">INSIGHT · 2024–Present</span><span class="ledger-amt amt-rev">$20M+</span></div>
+      <div class="ledger-row" data-impact="revenue"><span class="ledger-dot" style="background:#34D399"></span><span class="ledger-desc">Analytics consulting practice revenue growth</span><span class="ledger-leader"></span><span class="ledger-org">MANTHAN · 2014–2017</span><span class="ledger-amt amt-rev">$14M</span></div>
+      <div class="ledger-row" data-impact="scale"><span class="ledger-dot" style="background:#F59E0B"></span><span class="ledger-desc">BI operating budget — Business Insurance SBU ($11B revenue)</span><span class="ledger-leader"></span><span class="ledger-org">TRAVELERS · 2007–2010</span><span class="ledger-amt amt-scale">$35M+</span></div>
+      <div class="ledger-row" data-impact="savings"><span class="ledger-dot" style="background:#06B6D4"></span><span class="ledger-desc">Annual cost reduction — Dunkin analytics &amp; data management</span><span class="ledger-leader"></span><span class="ledger-org">DUNKIN · 2017–2020</span><span class="ledger-amt amt-save">$2M+</span></div>
+      <div class="ledger-row" data-impact="revenue"><span class="ledger-dot" style="background:#8B5CF6"></span><span class="ledger-desc">AI &amp; data products business value delivered across organizations</span><span class="ledger-leader"></span><span class="ledger-org">CAREER</span><span class="ledger-amt amt-rev">$10M+</span></div>
+      <div class="ledger-row" data-impact="savings"><span class="ledger-dot" style="background:#34D399"></span><span class="ledger-desc">Platform &amp; ops cost reduction through cloud migration &amp; reusable data products</span><span class="ledger-leader"></span><span class="ledger-org">MULTI-ORG</span><span class="ledger-amt amt-save">$5M+</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="metrics" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">07 · Impact in numbers</div>
+      <h2 class="sec-title">Leadership metrics, charted</h2>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h4>Career $ Impact Mix</h4>
+        <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="130" r="90" fill="none" stroke="#F59E0B" stroke-width="32" stroke-dasharray="169 396" transform="rotate(-90 210 130)"/>
+          <circle cx="210" cy="130" r="90" fill="none" stroke="#06B6D4" stroke-width="32" stroke-dasharray="113 396" stroke-dashoffset="-169" transform="rotate(-90 210 130)"/>
+          <circle cx="210" cy="130" r="90" fill="none" stroke="#8B5CF6" stroke-width="32" stroke-dasharray="114 396" stroke-dashoffset="-282" transform="rotate(-90 210 130)"/>
+          <circle cx="210" cy="130" r="68" fill="#0F1A30"/>
+          <text x="210" y="126" text-anchor="middle" font-family="Syne,sans-serif" font-size="22" font-weight="700" fill="#EEF2FF">$786M+</text>
+          <text x="210" y="148" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#94A3B8">CAREER IMPACT</text>
+          <rect x="40" y="240" width="10" height="10" rx="2" fill="#F59E0B"/><text x="58" y="249" font-size="12" fill="#CBD5E1">Revenue &amp; business ($20M+)</text>
+          <rect x="40" y="262" width="10" height="10" rx="2" fill="#06B6D4"/><text x="58" y="271" font-size="12" fill="#CBD5E1">Cost savings ($707M+)</text>
+          <rect x="220" y="240" width="10" height="10" rx="2" fill="#8B5CF6"/><text x="238" y="249" font-size="12" fill="#CBD5E1">Budgets managed ($75M+)</text>
+        </svg>
+        <div class="chart-note">Fraud analytics, platform budgets, new business</div>
+      </div>
+      <div class="chart-card">
+        <h4>Team Scale Built</h4>
+        <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+          <text x="110" y="40" text-anchor="end" font-size="12" fill="#CBD5E1">National Grid</text>
+          <rect x="124" y="22" width="280" height="28" rx="5" fill="#8B5CF6"/><text x="414" y="40" font-family="JetBrains Mono,monospace" font-size="12" fill="#8B5CF6">150</text>
+          <text x="110" y="88" text-anchor="end" font-size="12" fill="#CBD5E1">Travelers BI</text>
+          <rect x="124" y="70" width="280" height="28" rx="5" fill="#64748B"/><text x="414" y="88" font-family="JetBrains Mono,monospace" font-size="12" fill="#64748B">350</text>
+          <text x="110" y="136" text-anchor="end" font-size="12" fill="#CBD5E1">Target EIM</text>
+          <rect x="124" y="118" width="224" height="28" rx="5" fill="#EF4444"/><text x="358" y="136" font-family="JetBrains Mono,monospace" font-size="12" fill="#EF4444">200</text>
+          <text x="110" y="184" text-anchor="end" font-size="12" fill="#CBD5E1">Manthan</text>
+          <rect x="124" y="166" width="112" height="28" rx="5" fill="#A78BFA"/><text x="246" y="184" font-family="JetBrains Mono,monospace" font-size="12" fill="#A78BFA">50</text>
+          <text x="210" y="230" text-anchor="middle" font-size="11" fill="#64748B" font-family="JetBrains Mono,monospace">Engineers &amp; analysts led across career</text>
+        </svg>
+        <div class="chart-note">Organizations built or scaled from zero</div>
+      </div>
+      <div class="chart-card">
+        <h4>AI Platform Delivery</h4>
+        <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+          <text x="210" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="36" font-weight="700" fill="#06B6D4">20+</text>
+          <text x="210" y="78" text-anchor="middle" font-size="13" fill="#94A3B8">Enterprise AI/ML platforms · Insight</text>
+          <path d="M80,120 L340,120" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arr)"/>
+          <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#8B5CF6"/></marker></defs>
+          <text x="130" y="150" font-size="12" fill="#CBD5E1">GenAI</text>
+          <text x="210" y="150" text-anchor="middle" font-size="12" fill="#CBD5E1">Agentic AI</text>
+          <text x="300" y="150" text-anchor="end" font-size="12" fill="#CBD5E1">Streaming ML</text>
+          <rect x="60" y="170" width="300" height="8" rx="4" fill="#0D1526"/>
+          <rect x="60" y="170" width="270" height="8" rx="4" fill="url(#g1)"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+          <text x="210" y="210" text-anchor="middle" font-size="11" fill="#64748B" font-family="JetBrains Mono,monospace">90% client adoption target on agentic pilots</text>
+        </svg>
+        <div class="chart-note">Manufacturing, retail, life sciences, utilities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">08 · Career progression</div>
+      <h2 class="sec-title">25 years — utilities to agentic AI</h2>
+    </div>
+    <div class="filter-bar" id="expFilters">
+      <button type="button" class="active" data-company="all">All roles</button>
+      <button type="button" data-company="insight">Insight</button>
+      <button type="button" data-company="grid">National Grid</button>
+      <button type="button" data-company="earlier">Earlier career</button>
+    </div>
+    <div class="rail-wrap">
+
+      <div class="job current" data-company="insight">
+        <div class="badge" style="background:#06B6D4">IN</div>
+        <div class="job-head">
+          <span class="org-name">Insight Enterprises</span>
+          <span class="job-title">Director, Cloud AI &amp; Data Solutions — Engineering &amp; Architecture</span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta"><span class="pill">Boston, MA</span><span class="pill">Oct 2024 – Present</span></div>
+        <ul class="bullets">
+          <li>Established AI &amp; Data Cloud Solutions practice — consulting, designing, and delivering innovative platforms across industries.</li>
+          <li>Accelerated digital transformation with <b>20+ enterprise AI/ML platforms</b> — GenAI, agentic AI, predictive analytics, real-time automation.</li>
+          <li>Secured <b>$20M+ in new business</b>; built cross-functional teams of data scientists, ML engineers, and data architects.</li>
+          <li>Delivered thought leadership on agentic AI, adoption frameworks, and enterprise automation at industry conferences.</li>
+          <li>Led Federated Factory &amp; AgenticMigration.AI for complex multi-unit legacy warehouse migrations.</li>
+        </ul>
+      </div>
+
+      <div class="job collapsed" data-company="grid">
+        <div class="badge" style="background:#8B5CF6">NG</div>
+        <div class="job-head">
+          <span class="org-name">National Grid</span>
+          <span class="job-title">Global Head, Digital Data, Analytics &amp; AI/ML Platforms &amp; Engineering</span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta"><span class="pill">Waltham, MA</span><span class="pill">Mar 2020 – Sep 2024</span></div>
+        <ul class="bullets">
+          <li>Built organization from scratch — <b>150 team members in &lt;1 year</b>, <b>$40M budget</b>, US &amp; UK operations.</li>
+          <li>Implemented Snowflake Energy Data Mesh — Customer, People, Energy, and Gas Data Platforms.</li>
+          <li>Full Azure cloud stack in one year: Snowflake, Reltio MDM, Informatica, Axon Governance, Matillion, Azure ML, Power BI.</li>
+          <li>Cut digital product CTA <b>30%+</b>; improved product launch turnaround by <b>6 months</b>; <b>99% SLA</b> adherence.</li>
+          <li>Deployed AI/ML for vegetation management, load forecasting, meter usage, and customer segmentation.</li>
+        </ul>
+      </div>
+
+      <div class="job collapsed" data-company="earlier">
+        <div class="badge" style="background:#F59E0B">DN</div>
+        <div class="job-head">
+          <span class="org-name">Dunkin' Brands</span>
+          <span class="job-title">Director, Analytics, BI, Data Science &amp; Data Engineering</span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta"><span class="pill">Canton, MA</span><span class="pill">Jun 2017 – Mar 2020</span></div>
+        <ul class="bullets">
+          <li>Built AI/ML for site selection, sales forecasting, and personalization — <b>$2M cost reduction</b>.</li>
+          <li>Delivered Customer Data Platform on AWS for 9,000+ retail locations; streamlined POS transition architecture.</li>
+          <li>Raised analytics/DW availability from 80% to 98%.</li>
+        </ul>
+      </div>
+
+      <div class="job collapsed" data-company="earlier">
+        <div class="badge" style="background:#A78BFA">MS</div>
+        <div class="job-head">
+          <span class="org-name">Manthan Services</span>
+          <span class="job-title">VP, Big Data, Analytics &amp; Data Science Consulting &amp; Architecture</span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta"><span class="pill">Bangalore, India</span><span class="pill">Jan 2014 – May 2017</span></div>
+        <ul class="bullets">
+          <li>Established AI &amp; analytics consulting practice — <b>$14M revenue growth</b>; led 50+ BI/big data experts.</li>
+          <li>Developed customer analytics roadmaps for global retailers in real estate, retail, and digital advertising.</li>
+        </ul>
+      </div>
+
+      <div class="job collapsed" data-company="earlier">
+        <div class="badge" style="background:#EF4444">TG</div>
+        <div class="job-head">
+          <span class="org-name">Target Corporation</span>
+          <span class="job-title">Group Manager, Enterprise Information Management</span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta"><span class="pill">Bangalore</span><span class="pill">May 2011 – Nov 2013</span></div>
+        <ul class="bullets">
+          <li>Led <b>200+ member</b> EIM CoE — DW, integration, analytics for 1,700+ retail locations; <b>40% productivity gain</b>.</li>
+        </ul>
+      </div>
+
+      <div class="job collapsed" data-company="earlier">
+        <div class="badge" style="background:#64748B">TR</div>
+        <div class="job-head">
+          <span class="org-name">The Travelers Companies</span>
+          <span class="job-title">Senior IS Director, BI Architecture &amp; Development</span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta"><span class="pill">Hartford, CT</span><span class="pill">Nov 2007 – Sep 2010</span></div>
+        <ul class="bullets">
+          <li>Managed <b>$35M+ budget</b>, <b>350+ resources</b> for Business Insurance SBU ($11B annual revenue).</li>
+        </ul>
+      </div>
+
+      <div class="job collapsed" data-company="earlier">
+        <div class="badge" style="background:#475569">BS</div>
+        <div class="job-head">
+          <span class="org-name">Bull Services (eMedNY)</span>
+          <span class="job-title">DW Systems Implementation Manager</span>
+          <span class="job-toggle" aria-hidden="true"></span>
+        </div>
+        <div class="job-meta"><span class="pill">Albany, NY</span><span class="pill">Mar 1998 – Jul 2006</span></div>
+        <ul class="bullets">
+          <li>End-to-end DW for NY State Medicaid — fraud analytics saving <b>$700M</b>; 2004 NASCIO Enterprise Architecture Award.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">09 · Toolkit</div>
+      <h2 class="sec-title">What gets built &amp; scaled</h2>
+    </div>
+    <div class="comp-band" id="skillChips">
+      <span>Enterprise AI Strategy</span>
+      <span>Agentic AI &amp; GenAI</span>
+      <span>Data Mesh &amp; MDM</span>
+      <span>Cloud Data Platforms</span>
+      <span>Data Governance &amp; Quality</span>
+      <span>MLOps &amp; DataOps</span>
+      <span>GCC / Global Delivery</span>
+      <span>Self-Service Analytics</span>
+      <span>Change Management</span>
+      <span>Vendor &amp; Portfolio Mgmt</span>
+    </div>
+    
+    <div class="glance-card" id="skillMeters" style="margin-bottom:20px">
+      <div class="skill-meter" style="--pct:96%"><div class="skill-meter-head"><span>Enterprise AI &amp; Data Strategy</span><span>96%</span></div><div class="skill-meter-bar"><div class="skill-meter-fill"></div></div></div>
+      <div class="skill-meter" style="--pct:94%"><div class="skill-meter-head"><span>Global Team &amp; Org Building</span><span>94%</span></div><div class="skill-meter-bar"><div class="skill-meter-fill"></div></div></div>
+      <div class="skill-meter" style="--pct:92%"><div class="skill-meter-head"><span>Agentic AI &amp; GenAI Delivery</span><span>92%</span></div><div class="skill-meter-bar"><div class="skill-meter-fill"></div></div></div>
+      <div class="skill-meter" style="--pct:90%"><div class="skill-meter-head"><span>Data Governance &amp; MDM</span><span>90%</span></div><div class="skill-meter-bar"><div class="skill-meter-fill"></div></div></div>
+      <div class="skill-meter" style="--pct:93%"><div class="skill-meter-head"><span>C-Suite Stakeholder Leadership</span><span>93%</span></div><div class="skill-meter-bar"><div class="skill-meter-fill"></div></div></div>
+    </div>
+<div class="glance-grid">
+      <div class="glance-card">
+        <div class="glance-head"><div class="glance-badge" style="background:#06B6D4">AI</div><div><h3>AI / ML Platforms</h3><span>Production-grade delivery</span></div></div>
+        <p>Azure ML · AI Foundry · Bedrock · Databricks · TensorFlow · PyTorch · Claude · Copilot Studio · R · Python · real-time streaming ML.</p>
+      </div>
+      <div class="glance-card">
+        <div class="glance-head"><div class="glance-badge" style="background:#8B5CF6">DATA</div><div><h3>Data Platforms</h3><span>Cloud-native architecture</span></div></div>
+        <p>Snowflake · Microsoft Fabric · Redshift · Teradata · Kafka · Spark · Matillion · dbt · ADF · Glue · Informatica · Reltio MDM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">10 · Education &amp; credentials</div>
+      <h2 class="sec-title">Foundations &amp; recognition</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card"><h4>M.S. Data Science</h4><p>Georgia Institute of Technology · Expected 2027</p></div>
+      <div class="edu-card"><h4>MBA</h4><p>Boston University Questrom · 2007</p></div>
+      <div class="edu-card"><h4>B.E. Computer Engineering</h4><p>Delhi Institute of Technology · 1994</p></div>
+      <div class="edu-card"><h4>Thayer Executive Leadership</h4><p>US Military Academy · 2025</p></div>
+      <div class="edu-card"><h4>Machine Learning Fundamentals</h4><p>DeepLearning.ai</p></div>
+      <div class="edu-card"><h4>MENSA · Product Management</h4><p>Top 1% IQ · Product School · 2020</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  Natick, MA · tripathi.bharat.b@gmail.com · (339) 235-6488 ·
+  <a href="https://www.linkedin.com/in/bharat-bhushan-tripathi" target="_blank" rel="noopener" style="color:inherit">LinkedIn</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var toast = document.getElementById('toast');
+  var email = 'tripathi.bharat.b@gmail.com';
+
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  var progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', function(){
+    if(!progress) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, {passive:true});
+
+  var navLinks = document.querySelectorAll('.topic-item');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('header[id], section[id]'));
+  function setActiveNav(){
+    var y = window.scrollY + 120, current = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= y) current = s; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  window.addEventListener('scroll', setActiveNav, {passive:true});
+  setActiveNav();
+
+  var menuBtn = document.getElementById('menuBtn');
+  var topicNav = document.getElementById('topicNav');
+  var topicOverlay = document.getElementById('topicOverlay');
+  function closeTopicNav(){
+    if(topicNav) topicNav.classList.remove('open');
+    if(topicOverlay) topicOverlay.classList.remove('show');
+  }
+  function openTopicNav(){
+    if(topicNav) topicNav.classList.add('open');
+    if(topicOverlay) topicOverlay.classList.add('show');
+  }
+  if(menuBtn && topicNav){
+    menuBtn.addEventListener('click', function(){
+      if(topicNav.classList.contains('open')) closeTopicNav();
+      else openTopicNav();
+    });
+    if(topicOverlay) topicOverlay.addEventListener('click', closeTopicNav);
+    topicNav.querySelectorAll('.topic-item').forEach(function(a){
+      a.addEventListener('click', closeTopicNav);
+    });
+  }
+
+  var copyBtn = document.getElementById('copyEmail');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(function(){
+          copyBtn.classList.add('copied');
+          copyBtn.textContent = 'Copied!';
+          showToast('Email copied to clipboard');
+          setTimeout(function(){ copyBtn.classList.remove('copied'); copyBtn.textContent = 'Copy email'; }, 2000);
+        });
+      }
+    });
+  }
+
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count') || '0');
+    var prefix = el.getAttribute('data-prefix') || '';
+    var suffix = el.getAttribute('data-suffix') || '';
+    if(reduced){ el.textContent = prefix + target + suffix; return; }
+    var dur = 1400, t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * eased) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var statsObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ animateCount(e.target); statsObs.unobserve(e.target); }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.stat-num[data-count]').forEach(function(el){ statsObs.observe(el); });
+
+  document.querySelectorAll('section.reveal').forEach(function(s){ s.classList.add('is-visible'); });
+  if(!reduced){
+    document.querySelectorAll('section.reveal').forEach(function(s){ s.classList.remove('is-visible'); });
+    var revealObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-visible'); revealObs.unobserve(e.target); }
+      });
+    }, {threshold:0.1});
+    document.querySelectorAll('section.reveal').forEach(function(s){ revealObs.observe(s); });
+  }
+
+  var arcWidget = document.getElementById('arcWidget');
+  if(arcWidget){
+    if(reduced) arcWidget.classList.add('is-visible');
+    else {
+      var arcObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ arcWidget.classList.add('is-visible'); arcObs.unobserve(arcWidget); }
+        });
+      }, {threshold:0.35});
+      arcObs.observe(arcWidget);
+    }
+  }
+
+  function bindFilters(barId, rowSel, attr){
+    var bar = document.getElementById(barId);
+    if(!bar) return;
+    bar.addEventListener('click', function(e){
+      var btn = e.target.closest('button[data-filter], button[data-company], button[data-' + attr + ']');
+      if(!btn) return;
+      var f = btn.getAttribute('data-filter') || btn.getAttribute('data-company') || btn.getAttribute('data-' + attr);
+      bar.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      document.querySelectorAll(rowSel).forEach(function(row){
+        var val = row.getAttribute('data-' + attr) || row.getAttribute('data-company') || row.getAttribute('data-impact') || row.getAttribute('data-session');
+        row.classList.toggle('hidden', f !== 'all' && val !== f);
+        row.classList.toggle('filtered-out', f !== 'all' && val !== f);
+      });
+    });
+  }
+  bindFilters('impactFilters', '#impactLedger .ledger-row', 'impact');
+  bindFilters('sessionFilters', '#sessionGrid .session-card', 'session');
+  bindFilters('expFilters', '#experience .job', 'company');
+
+  document.querySelectorAll('.job-head').forEach(function(head){
+    head.addEventListener('click', function(){ head.closest('.job').classList.toggle('collapsed'); });
+  });
+
+  var pillarGrid = document.getElementById('pillarGrid');
+  if(pillarGrid){
+    pillarGrid.querySelectorAll('.pillar-card').forEach(function(card){
+      card.addEventListener('click', function(){
+        pillarGrid.querySelectorAll('.pillar-card').forEach(function(c){ c.classList.remove('active'); });
+        card.classList.add('active');
+      });
+    });
+  }
+
+  var skillChips = document.getElementById('skillChips');
+  if(skillChips){
+    skillChips.addEventListener('click', function(e){
+      var chip = e.target.closest('span');
+      if(!chip) return;
+      var on = chip.classList.toggle('active');
+      skillChips.querySelectorAll('span').forEach(function(s){
+        if(s !== chip) s.classList.toggle('dim', on);
+      });
+      if(!on) skillChips.querySelectorAll('span').forEach(function(s){ s.classList.remove('dim'); });
+    });
+  }
+
+  var metersWrap = document.getElementById('skillMeters');
+  if(metersWrap){
+    if(reduced) metersWrap.querySelectorAll('.skill-meter').forEach(function(m){ m.classList.add('is-visible'); });
+    else {
+      var meterObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            metersWrap.querySelectorAll('.skill-meter').forEach(function(m){ m.classList.add('is-visible'); });
+            meterObs.unobserve(metersWrap);
+          }
+        });
+      }, {threshold:0.3});
+      meterObs.observe(metersWrap);
+    }
+  }
+})();
+</script>
+</body>
+</html>
